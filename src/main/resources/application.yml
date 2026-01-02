@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ai-demo
+  ai:
+    ollama:
+      base-url: http://localhost:11434 # ollama服务地址， 这就是默认值
+      chat:
+        model: qwen3:0.6b # 模型名称
+        options:
+          temperature: 0.8 # 模型温度，影响模型生成结果的随机性，越小越稳定
+    openai: #openai配置
+      base-url: https://dashscope.aliyuncs.com/compatible-mode #api地址
+      api-key: sk-a7eb8b3b594b41bfbff37d9318fe6d01
+      chat:
+        options:
+          model: qwen3-coder-plus  #模型名称
+      embedding:
+        options:
+          model: text-embedding-v3
+          dimensions: 1024
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ai-demo?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    password: 1234
+    username: root
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+logging:
+  level:
+    org.springframework.ai: debug
+    org.example: debug
